@@ -12,7 +12,7 @@ Dhakkirni (Arabic: ذكّرني, "remind me") is an Arabic web app that keeps tr
 
 ## Built with
 
-Python, Flask, SQLAlchemy, and SQLite or PostgreSQL. Built with AI-assisted coding.
+Python, Flask, SQLAlchemy, and SQLite or PostgreSQL.
 
 ## Run it on your computer
 
