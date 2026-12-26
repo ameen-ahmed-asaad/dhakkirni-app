@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block robots %}noindex,nofollow{% endblock %}{% block body %}<main class="auth card"><h1>استعادة كلمة المرور</h1><form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input name="email" type="email" placeholder="البريد" required><button class="bigbtn">إرسال رابط الاستعادة</button></form></main>{% endblock %}

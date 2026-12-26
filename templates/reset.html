@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block robots %}noindex,nofollow{% endblock %}{% block body %}<main class="auth card"><h1>كلمة مرور جديدة</h1><form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input name="password" type="password" placeholder="8 أحرف على الأقل" required><button class="bigbtn">حفظ</button></form></main>{% endblock %}

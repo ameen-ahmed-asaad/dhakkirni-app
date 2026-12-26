@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}ذكّرني | حفظ الفواتير والضمانات والتنبيه قبل الانتهاء{% endblock %}</title>
+  <meta name="description" content="{% block description %}ذكّرني يساعدك على حفظ الفواتير والضمانات والوثائق ومواعيد الصيانة، ويرسل لك تنبيهات قبل انتهاء المدة.{% endblock %}">
+  <meta name="robots" content="{% block robots %}index,follow,max-image-preview:large{% endblock %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:locale" content="ar_OM">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ذكّرني">
+  <meta property="og:title" content="{% block og_title %}ذكّرني | لا تضيع ضماناتك وفواتيرك{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}احفظ فواتيرك وضماناتك ووثائقك في مكان واحد، واستلم تنبيهًا قبل انتهاء المدة.{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta name="twitter:card" content="summary">
+  {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
+  {% block structured_data %}{% endblock %}
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav><a class="logo" href="/">⏰ ذكّرني</a><div>{% if user %}<a href="/dashboard">لوحتي</a>{% if is_admin %}<a href="/admin">الإدارة</a>{% endif %}<a href="/pricing">الباقات</a><a href="/logout">خروج</a>{% else %}<a href="/pricing">الباقات</a><a href="/login">دخول</a><a class="btn" href="/register">ابدأ مجانًا</a>{% endif %}</div></nav>
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+<footer>© 2026 ذكّرني · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a></footer>
+</body></html>

@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}إكمال الاشتراك · ذكّرني{% endblock %}
+{% block body %}
+<main class="wrap narrow payment-page">
+  <div class="center">
+    <span class="tag">دفع آمن</span>
+    <h1>إكمال الاشتراك</h1>
+    <p>باقة {{ plan.name }} — <strong>{{ plan.price }} ر.ع شهريًا</strong></p>
+  </div>
+
+  <section class="card payment-card">
+    <h2>اختر طريقة الدفع</h2>
+
+    {% if tap_enabled %}
+    <form method="post" action="/pay/tap/{{ order.id }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="pay-option tap-pay" type="submit">
+        <span class="pay-icon">💳</span>
+        <span>
+          <b>بطاقة بنكية / بنك مسقط / Apple Pay</b>
+          <small>OmanNet، Visa، Mastercard والوسائل المفعلة في حساب Tap</small>
+        </span>
+        <span class="arrow">←</span>
+      </button>
+    </form>
+    <p class="payment-note">تظهر Apple Pay فقط على جهاز ومتصفح متوافقين وبعد تفعيلها في حساب Tap.</p>
+    {% endif %}
+
+    {% if paypal_enabled %}
+    <form method="post" action="/pay/paypal/{{ order.id }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="pay-option paypal-pay" type="submit">
+        <span class="pay-icon paypal-mark">P</span>
+        <span>
+          <b>الدفع عبر PayPal</b>
+          <small>السعر التقريبي: {{ paypal_price }} دولار أمريكي</small>
+        </span>
+        <span class="arrow">←</span>
+      </button>
+    </form>
+    {% endif %}
+
+    {% if not tap_enabled and not paypal_enabled %}
+      <div class="notice"><b>الدفع الإلكتروني غير مفعّل بعد.</b><br>يمكن لصاحب الموقع تفعيله من لوحة الإدارة.</div>
+    {% endif %}
+
+    {% if manual_enabled %}
+    <details class="manual-payment" {% if not tap_enabled and not paypal_enabled %}open{% endif %}>
+      <summary>الدفع بتحويل يدوي</summary>
+      <div class="notice">
+        <h3>{{ payment_title }}</h3>
+        <p style="white-space:pre-wrap">{{ payment_instructions }}</p>
+      </div>
+      <form method="post" action="/payment-proof/{{ order.id }}" class="manual-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="reference" placeholder="رقم العملية أو المرجع" required>
+        <button class="bigbtn">إرسال طلب التفعيل</button>
+      </form>
+    </details>
+    {% endif %}
+  </section>
+
+  <p class="center muted">لن تتفعّل الباقة إلا بعد تأكيد نجاح الدفع.</p>
+</main>
+{% endblock %}

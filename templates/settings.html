@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}إعدادات الموقع · ذكّرني{% endblock %}
+{% block body %}
+<main class="wrap narrow"><h1>إعدادات الموقع</h1>
+<section class="card">
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+<h2>الدفع الإلكتروني عبر Tap</h2>
+<p class="muted">يستخدم صفحة Tap المستضافة لعرض OmanNet وبطاقات بنك مسقط وVisa وMastercard وApple Pay حسب الوسائل المفعلة في حساب التاجر.</p>
+<label class="toggle"><input name="tap_enabled" type="checkbox" {% if settings.tap_enabled %}checked{% endif %}> تفعيل Tap</label>
+<div class="formgrid">
+  <label>Tap Merchant ID<input name="tap_merchant_id" value="{{settings.tap_merchant_id}}" placeholder="merchant_xxxxx"></label>
+  <label>Tap Secret Key<input name="tap_secret_key" type="password" placeholder="{% if settings.tap_has_secret %}مفتاح محفوظ — اتركه فارغًا للإبقاء عليه{% else %}sk_test_... أو sk_live_...{% endif %}"></label>
+</div>
+<div class="endpoint-box"><b>Webhook Tap:</b><code>{{ request.url_root.rstrip('/') }}/webhooks/tap</code></div>
+
+<hr>
+<h2>PayPal</h2>
+<p class="muted">يحوّل العميل إلى PayPal ثم يفعّل الاشتراك تلقائيًا بعد نجاح العملية.</p>
+<label class="toggle"><input name="paypal_enabled" type="checkbox" {% if settings.paypal_enabled %}checked{% endif %}> تفعيل PayPal</label>
+<div class="formgrid">
+  <label>الوضع<select name="paypal_mode"><option value="sandbox" {% if settings.paypal_mode=='sandbox' %}selected{% endif %}>Sandbox للاختبار</option><option value="live" {% if settings.paypal_mode=='live' %}selected{% endif %}>Live للدفع الحقيقي</option></select></label>
+  <label>PayPal Client ID<input name="paypal_client_id" value="{{settings.paypal_client_id}}"></label>
+  <label>PayPal Client Secret<input name="paypal_client_secret" type="password" placeholder="{% if settings.paypal_has_secret %}سر محفوظ — اتركه فارغًا للإبقاء عليه{% else %}أدخل Client Secret{% endif %}"></label>
+  <label>PayPal Webhook ID<input name="paypal_webhook_id" value="{{settings.paypal_webhook_id}}" placeholder="اختياري لكنه موصى به"></label>
+  <label>تحويل 1 ر.ع إلى دولار<input name="paypal_omr_rate" type="number" step="0.0001" value="{{settings.paypal_omr_rate}}"></label>
+</div>
+<div class="endpoint-box"><b>Webhook PayPal:</b><code>{{ request.url_root.rstrip('/') }}/webhooks/paypal</code></div>
+
+<hr>
+<h2>التحويل اليدوي</h2>
+<label class="toggle"><input name="manual_payment_enabled" type="checkbox" {% if settings.manual_payment_enabled %}checked{% endif %}> إظهار خيار التحويل اليدوي</label>
+<label>اسم وسيلة الدفع<input name="payment_title" value="{{settings.payment_title}}" required></label>
+<label>تعليمات الدفع<textarea name="payment_instructions" rows="6" required>{{settings.payment_instructions}}</textarea></label>
+
+<hr>
+<h2>تنبيهات البريد</h2>
+<label class="toggle"><input name="email_enabled" type="checkbox" {% if settings.email_enabled %}checked{% endif %}> تفعيل الإيميلات</label>
+<div class="formgrid">
+  <label>SMTP Host<input name="smtp_host" value="{{settings.smtp_host}}" placeholder="smtp-relay.brevo.com"></label>
+  <label>SMTP Port<input name="smtp_port" type="number" value="{{settings.smtp_port}}"></label>
+  <label>SMTP Username<input name="smtp_user" value="{{settings.smtp_user}}"></label>
+  <label>SMTP Password<input name="smtp_password" type="password" placeholder="اتركه فارغًا للإبقاء على الحالي"></label>
+  <label>اسم المرسل<input name="smtp_sender_name" value="{{settings.smtp_sender_name}}"></label>
+  <label>بريد المرسل<input name="smtp_sender_email" type="email" value="{{settings.smtp_sender_email}}"></label>
+</div>
+<button class="bigbtn">حفظ الإعدادات</button>
+</form>
+</section>
+<section class="card"><p>آخر فحص: {{settings.last_notification_run}}</p><div class="actions"><form method="post" action="/admin/test-email"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="btn">إرسال اختبار</button></form><form method="post" action="/admin/run-notifications"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="bigbtn">فحص التنبيهات الآن</button></form></div></section>
+</main>
+{% endblock %}
